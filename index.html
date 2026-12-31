@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Puntuador Mitos Griegos</title>
-<meta name="claude:search" content="Calculadora de puntuación en español para el juego de cartas Fantasy Realms: Mitos Griegos (Greek Legends). Eliges las cartas de la mano y del Más Allá de cada jugador y calcula bonificaciones, penalizaciones, efectos de fin de partida y clasificación. Diseño azul y blanco con columnas griegas que crecen con los puntos. Herramienta no oficial, contador de puntos, scorer.">
+<meta name="claude:search" content="Calculadora de puntuación en español para el juego de cartas Fantasy Realms: Mitos Griegos (Greek Legends). Eliges las cartas de la mano y del Más Allá de cada jugador y calcula bonificaciones, penalizaciones, efectos de fin de partida y clasificación. Emblemas mitológicos en cada carta y un atardecer sobre el Olimpo con columnas griegas que crecen con los puntos. Herramienta no oficial, contador de puntos, scorer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1f4a"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Josefin+Sans:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071a30);--ink:light-dark(#10233b,#eaf2fb);--soft:light-dark(#4c5f76,#a9bdd3);--line:light-dark(#c3d3e4,#26456a);--panel:light-dark(#e8f1fa,#0e2947);--sea:light-dark(#0b57a4,#0a3a70);--act:light-dark(#0b57a4,#8cc4ff);--onact:light-dark(#fff,#071a30);--red:#d9233f;--neg:light-dark(#b8142f,#ff94a3);--pos:light-dark(#0b57a4,#8cc4ff)}
@@ -17,16 +18,22 @@ button:disabled{cursor:not-allowed;opacity:.45}
 button.main{background:var(--act);border-color:var(--act);color:var(--onact)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-header{background:var(--sea);color:#fff;padding-top:18px}
+header{position:relative;background:#0b1f4a;color:#fff;padding-top:18px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:calc(100% - 20px)}
+header>.wrap,.key{position:relative}
+#oly{transform:translate(-95px,24px)}#bolt{display:none}
+@media(min-width:600px){#oly{transform:translate(-275px,10px)}#bolt{display:inline}}
+@media(min-width:1000px){#oly{transform:translate(-330px,10px)}}
+.ic{fill:currentColor;flex:none;width:1.25em;height:1.25em;vertical-align:-.25em}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:clamp(25px,4vw,38px);flex:1 1 260px}
-.top button{background:none;color:#fff;border-color:#ffffff80}
+.top button{background:#0b1f4ab0;color:#fff;border-color:#ffffff80}
 /* templo: una columna por jugador */
-#temple{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.5vw,20px);height:250px;margin-top:10px}
+#temple{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.5vw,20px);height:330px;margin-top:6px}
 #temple button{flex:0 1 150px;height:100%;padding:0;border:0;border-radius:0;background:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 #temple button:focus-visible{outline-color:#fff}
-#temple .num{font-size:clamp(26px,5vw,42px);padding-bottom:4px}
-#temple .lead{font-size:13px;font-weight:700;background:var(--red);border-radius:20px;padding:1px 10px;margin-bottom:6px}
+#temple .num{font-size:clamp(26px,5vw,42px);background:#0b1f4ae0;border-radius:10px;padding:8px 12px 2px;margin-bottom:8px}
+#temple .lead{font-size:13px;font-weight:700;background:var(--red);border-radius:20px;padding:2px 10px 2px 7px;margin-bottom:6px;white-space:nowrap}
 .cap{width:min(94%,112px);height:14px;background:#fff;border-radius:3px 3px 12px 12px;box-shadow:inset 0 -4px #bcd3ea}
 .shaft{width:min(72%,84px);background:repeating-linear-gradient(90deg,#fff 0 7px,#c4d8ec 7px 10px,#e9f2fa 10px 12px);transition:height .35s}
 .foot{width:min(94%,112px);height:10px;background:#dbe8f4;border-radius:3px 3px 0 0}
@@ -40,12 +47,14 @@ h1{font-size:clamp(25px,4vw,38px);flex:1 1 260px}
 h2{font-size:22px;margin:0 0 10px}
 .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.h span{font-weight:600;color:var(--soft)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
-.slot{height:84px;border-radius:8px;border:2px dashed var(--line);background:none}
-button.slot{border:0;background:var(--c);color:#fff;padding:7px 6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:13px;line-height:1.15;overflow:hidden}
-button.slot b{font:700 24px/1 "Josefin Sans",sans-serif;align-self:flex-end}
-button.slot span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto;width:100%}
-.moved{box-shadow:inset 0 0 0 3px var(--red)}
-.note{color:var(--soft);font-size:14px;margin:0 0 14px}
+.slot{height:122px;border-radius:8px;border:2px dashed var(--line);background:none}
+button.slot{position:relative;border:0;background:radial-gradient(circle at 50% 36%,var(--l),var(--c) 72%);color:#fff;padding:6px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;line-height:1.12;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff38,0 3px 8px #0003}
+button.slot svg{position:absolute;left:50%;top:11px;width:62px;height:62px;margin-left:-31px;fill:#fff}
+button.slot b{position:absolute;right:0;top:0;font:700 19px/1 "Josefin Sans",sans-serif;background:#fff;color:#10233b;border-radius:0 8px 0 8px;padding:6px 7px 2px}
+button.slot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto;width:100%}
+button.moved{box-shadow:inset 0 0 0 4px var(--red),0 3px 8px #0003}button.moved svg{opacity:.55}
+a{color:var(--act)}.note{color:var(--soft);font-size:14px;margin:0 0 14px}
+#after div.slot{height:56px}
 #lines{list-style:none;margin:0;padding:0}
 #lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
 #lines b.num{font-size:21px}#lines small{grid-column:1/-1;font-size:14px;color:var(--soft)}
@@ -61,17 +70,20 @@ button.slot span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:ver
 .suits button{flex:none;border-radius:22px;padding:4px 14px}
 .suits [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-top:8px}
-#deck h3{grid-column:1/-1;font-size:19px;padding-top:12px}
-.card{display:grid;grid-template-columns:50px minmax(0,1fr);text-align:left;padding:0;overflow:hidden;font-weight:400;align-items:stretch}
-.card .num{background:var(--c);color:#fff;font-size:24px;display:grid;place-items:center;padding-top:4px}
+#deck h3{grid-column:1/-1;font-size:24px;padding-top:16px;display:flex;gap:10px;align-items:center}#deck h3 .ic{width:34px;height:34px;color:var(--act);margin-top:-6px}
+.card{display:grid;grid-template-columns:86px minmax(0,1fr);text-align:left;padding:0;min-height:104px;overflow:hidden;font-weight:400;align-items:stretch}
+.card .art{position:relative;background:radial-gradient(circle at 50% 50%,var(--l),var(--c) 75%);color:#fff;display:grid;place-items:center}
+.card .art svg{width:60px;height:60px;fill:#fff}
+.card .num{position:absolute;left:0;top:0;background:#fff;color:#10233b;font-size:19px;padding:6px 8px 2px;border-radius:0 0 8px}
+.tg{display:flex;flex-wrap:wrap;gap:2px 10px;font-weight:600;color:var(--soft);margin:2px 0 4px}.tg span{white-space:nowrap}
 .card div{padding:8px 10px;font-size:14px;line-height:1.35}
-.card strong{font-size:16px;display:block}.card em{font-style:normal;font-weight:600;color:var(--soft);display:block}
+.card strong{font-size:16px;display:block}
 .card[aria-pressed=true]{border-color:var(--act);background:var(--panel);box-shadow:0 0 0 2px var(--act)}
 .card u{text-decoration:none;font-weight:700;color:var(--act)}
-.gods{--c:#13707f}.heroes{--c:#8d2a75}.items{--c:#33383f}.places{--c:#2b7526}.monsters{--c:#a92c1f}.quests{--c:#756000}
+.gods{--c:#0b5563;--l:#1f8fa2}.heroes{--c:#6d1a59;--l:#b0409a}.items{--c:#1d2126;--l:#59626e}.places{--c:#1c5a18;--l:#43933c}.monsters{--c:#7d1a10;--l:#cc4636}.quests{--c:#5a4800;--l:#977c0c}
 dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:0;overflow:hidden}
 dialog::backdrop{background:#04121fb0}
-dialog .hd{background:var(--c,var(--sea));color:#fff;padding:18px 20px 14px;font-size:24px;margin:0}
+dialog .hd{background:radial-gradient(circle at 50% 40%,var(--l,var(--sea)),var(--c,var(--sea)) 75%);color:#fff;padding:18px 20px 14px;font-size:26px;margin:0;text-align:center}dialog .hd svg{display:block;width:120px;height:120px;fill:#fff;margin:0 auto 12px}
 dialog .bd{padding:16px 20px 20px;max-height:70vh;overflow:auto}dialog p{margin:0 0 12px}
 dialog .acts{display:flex;flex-wrap:wrap;gap:8px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
@@ -79,9 +91,24 @@ dialog .acts{display:flex;flex-wrap:wrap;gap:8px}
 label.opt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;min-height:44px}label.opt input{width:22px;height:22px;flex:none}
 @media(max-width:899px){.cols[data-v=cards] #detail,.cols[data-v=detail] #pick{display:none}}
 @media(min-width:900px){#views{display:none}.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 36px}#pick{grid-column:2;grid-row:1/3}}
-@media(max-width:480px){#temple{height:210px}}
+@media(max-width:480px){#temple{height:270px}}
 </style></head><body>
-<header><div class="wrap"><div class="top"><h1>Puntuador Mitos Griegos</h1><button id="b-new">Nueva partida</button><button id="b-help">Reglas</button></div>
+<header><svg id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1f4a"/><stop offset=".42" stop-color="#1f5596"/><stop offset=".7" stop-color="#e0705a"/><stop offset=".88" stop-color="#ffc583"/></linearGradient>
+<linearGradient id="mt" x2="0" y2="1"><stop stop-color="#3a5f96"/><stop offset="1" stop-color="#1b3768"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1673a8"/><stop offset="1" stop-color="#0a3a70"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v420H0z"/>
+<g fill="#fff"><circle cx="60" cy="90" r="1.6"/><circle cx="180" cy="40" r="2"/><circle cx="330" cy="110" r="1.4"/><circle cx="455" cy="34" r="1.8"/><circle cx="520" cy="92" r="1.3"/><circle cx="720" cy="60" r="1.8"/><circle cx="840" cy="28" r="1.4"/><circle cx="930" cy="100" r="2"/><circle cx="1050" cy="48" r="1.6"/><circle cx="1150" cy="120" r="1.8"/><circle cx="250" cy="150" r="1.3"/><circle cx="1010" cy="150" r="1.3"/></g>
+<circle cx="820" cy="286" r="92" fill="#ffd9a0"/><circle cx="820" cy="286" r="68" fill="#fff0cf"/>
+<path fill="#f3a57e" d="M0 268c60-26 110-10 140 4 40-22 96-14 120 8 50-10 80 4 96 18H0zM860 252c46-20 86-8 110 8 44-20 100-10 122 14 50-8 90 2 108 10v26H820c4-26 18-46 40-58z" opacity=".75"/>
+<path fill="#6d86b3" d="M0 372l120-84 70 40 130-108 110 90 90-44 140 106 120-70 110 40 130-96 180 126z"/>
+<g id="oly"><path fill="url(#mt)" d="M180 392l150-120 60 26 112-124 40 14 28-42h62l34 48 36-10 98 116 60-20 170 112z"/>
+<path fill="#122a55" d="M601 146h31l34 48 36-10 98 116 60-20 170 112H700l-40-86-34-30z" opacity=".55"/>
+<path fill="#eef4fb" d="M502 174l40 14 28-42h62l34 48 36-10 26 31-40-7-30 18-34-26-30 30-32-28-34 26-46 8z"/>
+<g fill="#fff"><path d="M560 104l41-22 41 22zM562 107h78v6h-78zM564 139h74v4h-74zM558 143h86v5h-86z"/><path d="M567 113h6v26h-6zM580 113h6v26h-6zM593 113h6v26h-6zM606 113h6v26h-6zM619 113h6v26h-6zM630 113h6v26h-6z"/></g>
+</g><path fill="#ffe9a8" transform="translate(190 70)" d="M690 20l-26 44h16l-20 40 44-52h-18l22-32z" id="bolt"/>
+<path fill="url(#sea)" d="M0 366h1200v54H0z"/><path fill="#ffc583" opacity=".7" d="M752 370h136v3H752zM770 379h100v3H770zM786 388h70v3h-70z"/>
+</svg><div class="wrap"><div class="top"><h1>Puntuador Mitos Griegos</h1><button id="b-new">Nueva partida</button><button id="b-help">Reglas</button></div>
 <div id="temple"></div></div>
 <div class="key"><svg aria-hidden="true"><defs><pattern id="m" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 17H20V4H6V12H13V8M20 17H24" fill="none" stroke="currentColor" stroke-width="2.5"/></pattern></defs><rect width="100%" height="20" fill="url(#m)"/></svg></div></header>
 <main class="wrap">
@@ -97,6 +124,7 @@ label.opt{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;min-he
 <section id="detail"><h2>Cómo se puntúa</h2><div id="res"></div></section>
 </div></main>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="icons.js"></script>
 <script id="engine">
 /* ---------- Cartas ----------
    [número impreso, nombre, nombre inglés, familia, valor base, etiquetas, efecto, ¿se descarta al Más Allá?] */
@@ -290,6 +318,8 @@ function tally(L,s){
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),KEY='mitos-griegos-1';
 const sgn=v=>v<0?'−'+-v:String(v),plus=v=>v<0?'−'+-v:'+'+v,norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ic=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const tagRow=t=>t.length?`<span class="tg">${t.map(x=>`<span>${ic('t-'+x)} ${TAGS[x]}</span>`).join('')}</span>`:'';
 const fresh=()=>({p:[{name:'Jugador 1',h:[],a:[]},{name:'Jugador 2',h:[],a:[]}],cur:0,dest:0,suit:'',view:'cards',hydraSum:false});
 const valid=d=>d&&Array.isArray(d.p)&&d.p.length&&d.p.every(p=>Array.isArray(p.h)&&Array.isArray(p.a)&&[...p.h,...p.a].every(n=>C[n]));
 let st=fresh(),undoTo=null,timer=0;const memo=new Map();
@@ -306,12 +336,12 @@ function drawTemple(){
   const on=R.filter(r=>r.n),top=[...on].sort((a,b)=>b.t-a.t||a.b-b.b)[0],max=Math.max(60,...R.map(r=>r.t));
   const tie=on.filter(r=>r.t===top?.t);
   $('temple').innerHTML=st.p.map((p,i)=>{const r=R[i],win=on.length>1&&r.n&&r.t===top.t&&r.b===top.b;
-    return`<button data-p="${i}" aria-pressed="${i===st.cur}" aria-label="${esc(p.name)}: ${r.t} puntos">${win?`<span class="lead">${tie.some(x=>x.b!==top.b)?'Desempata':'En cabeza'}</span>`:''}<span class="num">${sgn(r.t)}</span><span class="cap"></span><span class="shaft" style="height:${6+Math.max(0,r.t)/max*36}%"></span><span class="foot"></span><span class="who">${esc(p.name)}</span></button>`}).join('')}
+    return`<button data-p="${i}" aria-pressed="${i===st.cur}" aria-label="${esc(p.name)}: ${r.t} puntos">${win?`<span class="lead">${ic('s-heroes')} ${tie.some(x=>x.b!==top.b)?'Desempata':'En cabeza'}</span>`:''}<span class="num">${sgn(r.t)}</span><span class="cap"></span><span class="shaft" style="height:${6+Math.max(0,r.t)/max*36}%"></span><span class="foot"></span><span class="who">${esc(p.name)}</span></button>`}).join('')}
 function drawMine(){
   const p=me(),r=score(p);if(document.activeElement!==$('name'))$('name').value=p.name;
   $('b-add').disabled=st.p.length>5;$('b-del').disabled=st.p.length<2;
   $('nh').textContent=`${p.h.length} de 7`;$('na').textContent=p.a.length?`${p.a.length} ${p.a.length>1?'cartas':'carta'}`:'vacío';
-  const slot=(n,i)=>{const x=r.cards[i],c=C[n];return`<button lang="es" class="slot ${c.suit}${x.moved?' moved':''}" data-n="${n}" aria-label="${esc(c.name)}, ${x.pts} puntos"><span>${esc(c.name)}</span><b>${sgn(x.pts)}</b></button>`};
+  const slot=(n,i)=>{const x=r.cards[i],c=C[n];return`<button lang="es" class="slot ${c.suit}${x.moved?' moved':''}" data-n="${n}" aria-label="${esc(c.name)}, ${x.pts} puntos">${ic('c-'+n,'')}<span>${esc(c.name)}</span><b>${sgn(x.pts)}</b></button>`};
   $('hand').innerHTML=p.h.map(slot).join('')+'<div class="slot"></div>'.repeat(7-p.h.length);
   $('after').innerHTML=p.a.map((n,i)=>slot(n,i+p.h.length)).join('')+(p.a.length%4||!p.a.length?'<div class="slot"></div>'.repeat(4-p.a.length%4):'');
   const mv=r.cards.filter(c=>c.moved).length;
@@ -330,8 +360,8 @@ function drawDeck(){
   let last='';
   const L=CARDS.filter(c=>(q||!st.suit||c.suit===st.suit)&&(!q||String(c.n)===q||norm([c.name,c.en,ONE[c.suit],...c.tags.map(t=>TAGS[t])].join(' ')).includes(q))).sort((a,b)=>K.indexOf(a.suit)-K.indexOf(b.suit)||a.n-b.n);
   $('deck').innerHTML=L.map(c=>{const o=owner(c.n),mine=o===st.cur,no=o>=0?!mine:st.dest===1&&!canAfter(c,p);
-    const h=c.suit!==last?`<h3>${SUITS[last=c.suit]}</h3>`:'';
-    return h+`<button class="card ${c.suit}" data-n="${c.n}" aria-pressed="${mine}" ${no?'disabled':''}><span class="num">${c.base}</span><div><strong>${esc(c.name)}</strong>${c.tags.length?`<em>${c.tags.map(t=>TAGS[t]).join(', ')}</em>`:''}${esc(c.text)}${o>=0?` <u>${mine?(p.h.includes(c.n)?'En tu mano':'En tu Más Allá'):'La tiene '+esc(st.p[o].name)}</u>`:''}</div></button>`}).join('')||'<p class="note">Ninguna carta coincide con la búsqueda.</p>'}
+    const h=c.suit!==last?`<h3>${ic('s-'+c.suit)}${SUITS[last=c.suit]}</h3>`:'';
+    return h+`<button class="card ${c.suit}" data-n="${c.n}" aria-pressed="${mine}" ${no?'disabled':''}><span class="art">${ic('c-'+c.n,'')}<span class="num">${c.base}</span></span><div><strong>${esc(c.name)}</strong>${tagRow(c.tags)}${esc(c.text)}${o>=0?` <u>${mine?(p.h.includes(c.n)?'En tu mano':'En tu Más Allá'):'La tiene '+esc(st.p[o].name)}</u>`:''}</div></button>`}).join('')||'<p class="note">Ninguna carta coincide con la búsqueda.</p>'}
 function draw(){$('cols').dataset.v=st.view;$('views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));drawTemple();drawMine();drawDetail();drawDeck();save()}
 
 function remove(n){const b=snap(),p=me();p.h=p.h.filter(x=>x!==n);p.a=p.a.filter(x=>x!==n);fix(p);draw();toast(`${C[n].name}: quitada.`,b)}
@@ -339,7 +369,7 @@ function toggle(n){const p=me();if(p.h.includes(n)||p.a.includes(n))return remov
   if(st.dest){if(!canAfter(C[n],p))return;p.a.push(n)}else{if(p.h.length>6)return toast('La mano ya tiene 7 cartas. Quita una o elige «Al Más Allá».');p.h.push(n)}draw()}
 function openCard(n){const p=me(),c=C[n],i=[...p.h,...p.a].indexOf(n);if(i<0)return;const x=score(p).cards[i],inH=p.h.includes(n);
   const d=$('dlg');d.className=c.suit;
-  d.innerHTML=`<h2 class="hd">${esc(c.name)}</h2><div class="bd"><p><strong>${ONE[c.suit]}, ${n>79?'carta promocional':'n.º '+n}</strong>${x.tags.length?' · '+x.tags.map(t=>TAGS[t]).join(', '):''}</p><p>${esc(c.text||'Sin efecto.')}</p><p>Base ${c.base}${x.lines.map(([v,t])=>`<br>${plus(v)} ${esc(t)}`).join('')}<br><strong>Total: ${sgn(x.pts)}</strong></p>${x.moved?'<p>Va al Más Allá al resolver el final de partida.</p>':''}<div class="acts">${inH?(canAfter(c,p)?`<button data-mv="${n}">Pasar al Más Allá</button>`:''):`<button data-mv="${n}" ${p.h.length>6?'disabled':''}>Pasar a la mano</button>`}<button data-rm="${n}">Quitar</button><button class="main" data-x>Cerrar</button></div></div>`;
+  d.innerHTML=`<h2 class="hd">${ic('c-'+n,'')}${esc(c.name)}</h2><div class="bd"><p><strong>${ONE[c.suit]}, ${n>79?'carta promocional':'n.º '+n}</strong></p>${tagRow(x.tags)}<p>${esc(c.text||'Sin efecto.')}</p><p>Base ${c.base}${x.lines.map(([v,t])=>`<br>${plus(v)} ${esc(t)}`).join('')}<br><strong>Total: ${sgn(x.pts)}</strong></p>${x.moved?'<p>Va al Más Allá al resolver el final de partida.</p>':''}<div class="acts">${inH?(canAfter(c,p)?`<button data-mv="${n}">Pasar al Más Allá</button>`:''):`<button data-mv="${n}" ${p.h.length>6?'disabled':''}>Pasar a la mano</button>`}<button data-rm="${n}">Quitar</button><button class="main" data-x>Cerrar</button></div></div>`;
   d.showModal()}
 function help(){const d=$('dlg');d.className='';d.innerHTML=`<h2 class="hd">Reglas aplicadas</h2><div class="bd">
 <p>Coloca las cartas como están al terminar, antes de resolver nada. La app sigue el orden del reglamento: anular con bonificaciones, anular con penalizaciones, añadir etiquetas, efectos de fin de partida, y −10 por carta en el Más Allá.</p>
@@ -347,9 +377,10 @@ function help(){const d=$('dlg');d.className='';d.innerHTML=`<h2 class="hd">Regl
 <p>Una carta anulada conserva su familia y su valor base. A igualdad de puntos gana el menor valor base.</p>
 <label class="opt"><input type="checkbox" id="o-hydra" ${st.hydraSum?'checked':''}><span>Hidra de Lerna: sumar las etiquetas distintas de todos los Héroes vivos, en vez de exigir tres en un mismo Héroe.</span></label>
 <p class="note">Herramienta no oficial hecha por aficionados. Fantasy Realms es una marca de WizKids. Los nombres y textos son una traducción propia y pueden variar respecto a tus cartas; el buscador también admite el nombre en inglés y el número.</p>
+<p class="note">Iconos de Lorc, Delapouite, Cathelineau, Caro Asercion, Skoll y Willdabeast, de <a href="https://game-icons.net">game-icons.net</a>, con licencia <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> (algunos adaptados). No se usan ilustraciones del juego original.</p>
 <div class="acts"><button class="main" data-x>Cerrar</button></div></div>`;d.showModal()}
 
-$('suits').innerHTML=[['','Todas'],...Object.entries(SUITS)].map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('');
+$('suits').innerHTML=[['','Todas'],...Object.entries(SUITS)].map(([k,v])=>`<button data-s="${k}">${k?ic('s-'+k)+' ':''}${v}</button>`).join('');
 document.addEventListener('click',e=>{if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='b-undo'){st=JSON.parse(undoTo);$('toast').hidden=true;draw()}
   else if(b.id==='b-help')help();
